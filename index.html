@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>在线图片压缩工具 | 免费压缩JPG/PNG</title>
+    <meta name="description" content="免费在线图片压缩工具，支持JPG和PNG格式，压缩后保持清晰度，适合微信、网页上传使用。">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+        h1 {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .sub {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 32px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 24px;
+        }
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fafcff;
+        }
+        .upload-area:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        .upload-area input {
+            display: none;
+        }
+        .preview-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 24px;
+        }
+        .preview-box {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+        .preview-box img {
+            max-width: 100%;
+            max-height: 240px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background: #f1f5f9;
+        }
+        .info {
+            font-size: 0.85rem;
+            color: #4b5563;
+            margin-top: 12px;
+        }
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+        .watermark-note {
+            background: #fef9c3;
+            padding: 12px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 20px;
+            color: #854d0e;
+        }
+        .support-box {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+        }
+        .support-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .btn-outline {
+            background: white;
+            color: #1f2937;
+            border: 1px solid #cbd5e1;
+            padding: 8px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+        hr {
+            margin: 32px 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #9ca3af;
+            margin-top: 40px;
+        }
+        @media (max-width: 640px) {
+            body { padding: 16px; }
+            .preview-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>🖼️ 在线图片压缩工具</h1>
+<div class="sub">免费压缩 JPG / PNG，保持清晰度</div>
+
+<div class="card">
+    <div class="upload-area" id="uploadArea">
+        📸 点击或拖拽上传图片
+        <input type="file" id="fileInput" accept="image/jpeg,image/png">
+    </div>
+
+    <div class="preview-container" id="previewContainer" style="display: none;">
+        <div class="preview-box">
+            <strong>原图</strong>
+            <img id="originalImg" alt="原图">
+            <div class="info" id="originalInfo"></div>
+        </div>
+        <div class="preview-box">
+            <strong>压缩后</strong>
+            <img id="compressedImg" alt="压缩后">
+            <div class="info" id="compressedInfo"></div>
+            <button id="downloadBtn" style="margin-top: 12px;">⬇️ 下载压缩图片</button>
+        </div>
+    </div>
+
+    <div class="watermark-note" id="watermarkNote">
+        ⚠️ 免费版压缩后图片右下角带有水印 · <a href="#" id="upgradeLink" style="color:#2563eb;">去水印 & 解锁高级功能</a>
+    </div>
+</div>
+
+<div class="support-box">
+    <strong>☕️ 支持作者</strong>
+    <p style="margin: 8px 0 0; font-size: 0.85rem;">如果工具帮到你，欢迎请我喝杯咖啡～</p>
+    <div class="support-buttons">
+        <a href="https://www.buymeacoffee.com/你的用户名" target="_blank" class="btn-outline">BuyMeACoffee</a>
+        <a href="https://afdian.com/a/你的爱发电ID" target="_blank" class="btn-outline">爱发电</a>
+    </div>
+    <p style="font-size:0.75rem; margin-top:12px;">👉 去水印 & 高级功能 ￥9.9 永久 / ￥0.5 单次<br>（即将上线，可先通过赞助获取解锁码）</p>
+</div>
+
+<footer>
+    纯前端压缩，图片不上传服务器，隐私安全 🔒
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+<script>
+    // 限制：免费版带水印，且限制文件大小 ≤ 5MB
+    const MAX_FREE_SIZE_MB = 5;
+    let currentFile = null;
+    let compressedBlob = null;
+
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const previewContainer = document.getElementById('previewContainer');
+    const originalImg = document.getElementById('originalImg');
+    const compressedImg = document.getElementById('compressedImg');
+    const originalInfo = document.getElementById('originalInfo');
+    const compressedInfo = document.getElementById('compressedInfo');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const watermarkNote = document.getElementById('watermarkNote');
+
+    uploadArea.addEventListener('click', () => fileInput.click());
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.style.borderColor = '#3b82f6';
+    });
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.style.borderColor = '#cbd5e1';
+    });
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+            handleFile(file);
+        } else {
+            alert('请上传图片文件（JPG/PNG）');
+        }
+        uploadArea.style.borderColor = '#cbd5e1';
+    });
+
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) {
+            handleFile(e.target.files[0]);
+        }
+    });
+
+    async function handleFile(file) {
+        const sizeMB = file.size / 1024 / 1024;
+        if (!file.type.match(/image\/(jpeg|png)/)) {
+            alert('目前仅支持 JPG 和 PNG 格式');
+            return;
+        }
+        if (sizeMB > MAX_FREE_SIZE_MB) {
+            alert(`免费版仅支持 ≤ ${MAX_FREE_SIZE_MB}MB 的图片，请付费升级或上传更小的图片`);
+            return;
+        }
+
+        currentFile = file;
+        // 显示原图预览
+        const originalUrl = URL.createObjectURL(file);
+        originalImg.src = originalUrl;
+        originalInfo.innerText = `${(file.size / 1024).toFixed(1)} KB | ${file.type.toUpperCase()}`;
+
+        // 压缩参数
+        const options = {
+            maxSizeMB: 0.8,          // 目标大小 800KB
+            maxWidthOrHeight: 1600,
+            useWebWorker: true,
+            fileType: file.type,
+        };
+        try {
+            const compressed = await imageCompression(file, options);
+            compressedBlob = compressed;
+
+            // 添加水印（免费版）
+            const watermarkedBlob = await addWatermark(compressed, file.type);
+            const compressedUrl = URL.createObjectURL(watermarkedBlob);
+            compressedImg.src = compressedUrl;
+            compressedInfo.innerText = `${(watermarkedBlob.size / 1024).toFixed(1)} KB | 压缩率 ${((1 - watermarkedBlob.size / file.size) * 100).toFixed(1)}%`;
+
+            previewContainer.style.display = 'flex';
+        } catch (err) {
+            console.error(err);
+            alert('压缩失败，请重试');
+        }
+    }
+
+    // 添加简单水印（右下角文字）
+    function addWatermark(blob, fileType) {
+        return new Promise((resolve) => {
+            const url = URL.createObjectURL(blob);
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                ctx.drawImage(img, 0, 0);
+                ctx.font = `${Math.max(14, img.width / 25)}px "Segoe UI"`;
+                ctx.fillStyle = 'rgba(0,0,0,0.4)';
+                ctx.fillText('🔒 免费压缩', img.width - 100, img.height - 12);
+                canvas.toBlob((newBlob) => {
+                    resolve(newBlob);
+                }, fileType, 0.9);
+                URL.revokeObjectURL(url);
+            };
+            img.src = url;
+        });
+    }
+
+    downloadBtn.addEventListener('click', () => {
+        if (!compressedBlob) return;
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(compressedBlob);
+        link.href = url;
+        link.download = `compressed_${Date.now()}.jpg`;
+        link.click();
+        URL.revokeObjectURL(url);
+    });
+
+    // 升级链接引导
+    document.getElementById('upgradeLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('🎯 高级版功能：无水印、支持 20MB 大文件、批量压缩。\n当前可通过赞助获取解锁码，后续会开放自动购买。');
+    });
+</script>
+</body>
+</html>
